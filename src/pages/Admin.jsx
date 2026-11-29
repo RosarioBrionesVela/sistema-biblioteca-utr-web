@@ -71,7 +71,7 @@ function Admin() {
 
     const handleCambiarRol = async (usuario) => {
         try {
-            const nuevoRol = usuario.role === "USER" ? "ADMIN" : "USER";
+            const nuevoRol = usuario.rol === "USER" ? "ADMIN" : "USER";
 
             await cambiarRolUsuario(usuario.id, nuevoRol);
 
@@ -220,16 +220,16 @@ function Admin() {
 
                             <tbody>
                                 {prestamos.map((prestamo) => (
-                                    <tr key={prestamo.id}>
-                                        <td>{prestamo.libro?.titulo}</td>
-                                        <td>{prestamo.usuario?.nombre}</td>
+                                    <tr key={prestamo.loanId}>
+                                        <td>{prestamo.libro}</td>
+                                        <td>{prestamo.usuario}</td>
                                         <td>{prestamo.fechaPrestamo}</td>
                                         <td>{prestamo.fechaDevolucionEstimada}</td>
-                                        <td>{prestamo.estado}</td>
+                                        <td>{prestamo.estatus}</td>
                                         <td>
-                                            {prestamo.estado === "PRESTADO" && (
+                                            {prestamo.estatus === "PRESTADO" && (
                                                 <button
-                                                    onClick={() => handleRegistrarDevolucion(prestamo.id)}
+                                                    onClick={() => handleRegistrarDevolucion(prestamo.loanId)}
                                                 >
                                                     Registrar devolución
                                                 </button>
@@ -286,7 +286,7 @@ function Admin() {
                                         <td>{usuario.matricula}</td>
                                         <td>{usuario.email}</td>
                                         <td>{usuario.activo ? "Activo" : "Inactivo"}</td>
-                                        <td>{usuario.role}</td>
+                                        <td>{usuario.rol}</td>
                                         <td>
                                             <button onClick={() => handleCambiarRol(usuario)}>
                                                 Cambiar rol

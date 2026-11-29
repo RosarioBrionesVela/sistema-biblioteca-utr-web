@@ -6,9 +6,9 @@ export function obtenerUsuarios() {
 }
 
 // Cambiar el rol de un usuario
-export function cambiarRolUsuario(id, role) {
+export function cambiarRolUsuario(id, rol) {
   return apiFetch(`/api/users/${id}/role`, {
     method: "PATCH",
-    body: JSON.stringify({ role }),
+    body: JSON.stringify({ rol }),
   });
 }
