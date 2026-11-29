@@ -1,0 +1,1368 @@
+.adm-layout,
+.adm-layout * {
+    box-sizing: border-box;
+}
+
+.adm-layout {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    min-height: 100vh;
+    width: 100%;
+    padding: 18px 28px 18px 18px;
+    gap: 32px;
+    text-align: left;
+    background-color: #fdeef3;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #221a1d;
+}
+
+/* Sidebar idéntico a Catalogo.css */
+.adm-sidebar {
+    position: sticky;
+    top: 18px;
+    z-index: 2;
+    width: 224px;
+    min-width: 224px;
+    height: calc(100vh - 36px);
+    background: linear-gradient(180deg, #981035 0%, #6d0723 100%);
+    border-radius: 26px;
+    padding: 24px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    box-shadow: 0 20px 45px rgba(72, 5, 24, 0.26);
+}
+
+.adm-logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 26px;
+}
+
+.adm-logo {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+}
+
+.adm-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.adm-nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+.adm-nav-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.adm-nav-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.adm-nav-link.active {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.adm-nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 22px;
+    border-radius: 999px;
+    background: #ffffff;
+}
+
+/* Footer del sidebar idéntico a Catalogo.css */
+.adm-sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.adm-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    min-width: 0;
+}
+
+.adm-avatar,
+.adm-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.adm-avatar-img {
+    object-fit: cover;
+}
+
+.adm-avatar {
+    background: rgba(255, 255, 255, 0.24);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.adm-user-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.adm-user-name {
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-user-role {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.adm-logout-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.14);
+    color: #ffffff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.adm-logout-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+/* Área principal */
+.adm-main {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 8px 0 28px;
+}
+
+.adm-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: clamp(18px, 2.5vh, 26px);
+}
+
+.adm-header-icon {
+    color: #9e0f3a;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.adm-title {
+    margin: 0;
+    font-size: clamp(1.85rem, 2.4vw, 2.25rem);
+    font-weight: 700;
+    color: #221b1e;
+    letter-spacing: -0.02em;
+}
+
+.adm-subtitle {
+    margin: 4px 0 0;
+    font-size: 0.98rem;
+    color: #5f5358;
+}
+
+/* Tabs tipo píldora */
+.adm-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: clamp(22px, 3vh, 30px);
+}
+
+.adm-tab-pill {
+    flex: 1 1 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 46px;
+    padding: 0 24px;
+    border: 1px solid rgba(235, 214, 222, 0.85);
+    border-radius: 9999px;
+    background: rgba(252, 242, 246, 0.92);
+    color: #261d21;
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(120, 20, 50, 0.09);
+    transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+}
+
+.adm-tab-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(120, 20, 50, 0.14);
+}
+
+.adm-tab-pill.active {
+    border-color: transparent;
+    background: linear-gradient(90deg, #a2103b 0%, #8c0b32 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(140, 11, 50, 0.28);
+}
+
+/* 2 columnas alineadas a la par */
+.adm-books-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(28px, 3.8vw, 52px);
+    align-items: stretch;
+}
+
+.adm-form-section,
+.adm-recent-section {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.adm-section-heading {
+    margin: 0 0 18px;
+    font-size: 1.28rem;
+    font-weight: 700;
+    color: #221b1e;
+}
+
+.adm-book-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.adm-form-row {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: center;
+    gap: 14px;
+}
+
+.adm-form-row label {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #221b1e;
+}
+
+.adm-form-row input,
+.adm-form-row select {
+    width: 100%;
+    height: 52px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    border: 1px solid #e2cdd6;
+    background: rgba(246, 234, 240, 0.85);
+    color: #1f171b;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.adm-form-row input::placeholder,
+.adm-form-row select.placeholder-select {
+    color: #7d7177;
+}
+
+.adm-form-row input:focus,
+.adm-form-row select:focus {
+    background: #ffffff;
+    border-color: #9e0f3a;
+    box-shadow: 0 0 0 3px rgba(158, 15, 58, 0.12);
+}
+
+.adm-select-wrap {
+    position: relative;
+    width: 100%;
+}
+
+.adm-select-wrap select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 42px;
+    cursor: pointer;
+}
+
+.adm-select-chevron {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #5f5358;
+    pointer-events: none;
+}
+
+.adm-form-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+}
+
+.adm-btn-primary,
+.adm-btn-secondary {
+    flex: 1;
+    height: 52px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 22px;
+    border-radius: 9999px;
+    font-size: 0.96rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.adm-btn-primary {
+    border: none;
+    background: linear-gradient(90deg, #a2103b 0%, #8c0b32 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(140, 11, 50, 0.28);
+}
+
+.adm-btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    opacity: 0.96;
+}
+
+.adm-btn-primary:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.adm-btn-secondary {
+    border: 1px solid #eadbe2;
+    background: #ffffff;
+    color: #221b1e;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.adm-btn-secondary:hover {
+    transform: translateY(-1px);
+}
+
+/* Columna derecha: Libros Registrados */
+.adm-recent-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.adm-recent-header .adm-section-heading {
+    margin-bottom: 0;
+}
+
+.adm-see-all {
+    color: #4a3f44;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.adm-see-all:hover {
+    color: #9e0f3a;
+}
+
+.adm-recent-card {
+    flex: 1;
+    background: rgba(255, 246, 250, 0.84);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 20px;
+    padding: 18px 22px;
+    box-shadow: 0 12px 34px rgba(130, 20, 55, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Buscador de Libros Registrados */
+.adm-book-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    transition: transform 0.2s ease;
+}
+
+.adm-book-search-box:focus-within {
+    transform: translateY(-1px);
+}
+
+.adm-book-search-icon {
+    position: absolute;
+    left: 16px;
+    width: 17px;
+    height: 17px;
+    color: #8a7880;
+    pointer-events: none;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.adm-book-search-box:focus-within .adm-book-search-icon {
+    color: #9e0f3a;
+    transform: scale(1.08);
+}
+
+.adm-book-search-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 40px 0 42px;
+    border-radius: 9999px;
+    border: 1px solid rgba(158, 15, 58, 0.14);
+    background: rgba(255, 255, 255, 0.96);
+    color: #1f171b;
+    font-size: 0.9rem;
+    outline: none;
+    box-shadow: 0 6px 18px rgba(130, 20, 55, 0.07);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-book-search-input::placeholder {
+    color: #8c7b82;
+}
+
+.adm-book-search-input:hover {
+    border-color: rgba(158, 15, 58, 0.28);
+    box-shadow: 0 8px 20px rgba(130, 20, 55, 0.1);
+}
+
+.adm-book-search-input:focus {
+    background: #ffffff;
+    border-color: #9e0f3a;
+    box-shadow: 0 0 0 3px rgba(158, 15, 58, 0.13), 0 8px 20px rgba(158, 15, 58, 0.1);
+}
+
+.adm-book-search-clear {
+    position: absolute;
+    right: 11px;
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(158, 15, 58, 0.08);
+    color: #8c0d32;
+    font-size: 1rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.adm-book-search-clear:hover {
+    background: rgba(158, 15, 58, 0.16);
+    transform: scale(1.08);
+}
+
+.adm-recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 332px;
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(158, 15, 58, 0.28) transparent;
+}
+
+.adm-recent-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.adm-recent-list::-webkit-scrollbar-thumb {
+    background: rgba(158, 15, 58, 0.25);
+    border-radius: 999px;
+}
+
+.adm-book-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.adm-book-item:hover,
+.adm-book-item.editing {
+    background: rgba(158, 15, 58, 0.06);
+}
+
+.adm-book-cover,
+.adm-book-cover-fallback {
+    width: 62px;
+    height: 86px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.adm-book-cover {
+    object-fit: cover;
+}
+
+.adm-book-cover-fallback {
+    padding: 6px 5px;
+    background: linear-gradient(155deg, #981035 0%, #4b0719 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+}
+
+.adm-book-cover-fallback span {
+    font-size: 0.52rem;
+    text-transform: uppercase;
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-book-cover-fallback strong {
+    font-size: 0.6rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.adm-book-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.adm-book-info h3 {
+    margin: 0 0 4px;
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: #1e171a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-book-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #5d5257;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.adm-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.adm-status-dot.online {
+    background: #43b76a;
+}
+
+.adm-status-dot.offline {
+    background: #dc2626;
+}
+
+/* Estados generales */
+.adm-table-wrapper {
+    overflow-x: auto;
+}
+
+.adm-empty-cell,
+.adm-state-msg {
+    text-align: center;
+    color: #5d5257;
+    padding: 20px;
+}
+
+.adm-state-msg.error {
+    color: #b91c1c;
+}
+
+/* Control de Préstamos Activos y Gestión de Usuarios */
+.adm-loans-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Barra buscador + botón Filtros idéntica a Catalogo.css */
+.adm-loans-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.adm-loans-search-box {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.adm-loans-search-box:focus-within {
+    transform: translateY(-2px);
+}
+
+.adm-loans-search-icon {
+    position: absolute;
+    left: 18px;
+    width: 19px;
+    height: 19px;
+    color: #6b7280;
+    pointer-events: none;
+    display: flex;
+    z-index: 1;
+    transition: color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.adm-loans-search-box:focus-within .adm-loans-search-icon {
+    color: #9e1438;
+    transform: scale(1.12);
+}
+
+.adm-loans-search-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.adm-loans-search-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 42px 0 48px;
+    border: 1px solid rgba(158, 20, 56, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #18181b;
+    font-size: 0.95rem;
+    outline: none;
+    box-shadow: 0 8px 24px rgba(80, 20, 40, 0.08);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.adm-loans-search-input::placeholder {
+    color: #71717a;
+}
+
+.adm-loans-search-input:hover {
+    border-color: rgba(158, 20, 56, 0.22);
+    box-shadow: 0 10px 26px rgba(80, 20, 40, 0.12);
+}
+
+.adm-loans-search-input:focus {
+    background: #ffffff;
+    border-color: #9e1438;
+    box-shadow: 0 0 0 4px rgba(158, 20, 56, 0.14), 0 12px 28px rgba(158, 20, 56, 0.14);
+}
+
+.adm-loans-clear-search {
+    position: absolute;
+    right: 16px;
+    border: none;
+    background: transparent;
+    font-size: 1.35rem;
+    color: #71717a;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.adm-loans-clear-search:hover {
+    color: #9e1438;
+    transform: scale(1.15);
+}
+
+.adm-loans-filter-dropdown-wrap {
+    position: relative;
+}
+
+.adm-loans-filters-btn {
+    height: 50px;
+    padding: 0 22px;
+    border: 1px solid rgba(158, 20, 56, 0.08);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1f2937;
+    font-size: 0.93rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(80, 20, 40, 0.08);
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.adm-loans-filters-btn-active {
+    border-color: #9e1438;
+    color: #9e1438;
+    background: #fff5f7;
+}
+
+.adm-loans-filters-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.adm-loans-filters-popover {
+    position: absolute;
+    right: 0;
+    top: 58px;
+    width: 250px;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 18px 40px rgba(32, 8, 16, 0.18);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.adm-filter-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #374151;
+    cursor: pointer;
+}
+
+.adm-filter-check input {
+    accent-color: #9e1438;
+}
+
+.adm-filter-sort {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: #4b5563;
+}
+
+.adm-filter-sort select {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    font-size: 0.88rem;
+    color: #1f2937;
+    background: #ffffff;
+    outline: none;
+}
+
+.adm-filter-sort select:focus {
+    border-color: #9e1438;
+}
+
+.adm-filter-reset-btn {
+    padding: 9px;
+    border: none;
+    border-radius: 10px;
+    background: #fdf2f4;
+    color: #9e1438;
+    font-weight: 600;
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.adm-filter-reset-btn:hover {
+    background: #fbe4e9;
+}
+
+/* Tarjeta y tabla */
+.adm-loans-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(130, 20, 55, 0.1);
+}
+
+.adm-loans-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    color: #221b1e;
+}
+
+.adm-loans-table th {
+    background: rgba(250, 240, 244, 0.9);
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #7c1334;
+    border-bottom: 1px solid #ece3e7;
+    border-right: 1px solid #efe7ea;
+    white-space: nowrap;
+}
+
+.adm-loans-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #efe7ea;
+    border-right: 1px solid #efe7ea;
+    vertical-align: middle;
+}
+
+.adm-loans-table th:last-child,
+.adm-loans-table td:last-child {
+    border-right: none;
+}
+
+.adm-loans-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.adm-loans-table tbody tr:hover {
+    background: rgba(253, 242, 246, 0.55);
+}
+
+.adm-loans-table .text-center {
+    text-align: center;
+}
+
+.adm-loan-user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.adm-loan-avatar,
+.adm-loan-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.adm-loan-avatar-img {
+    object-fit: cover;
+}
+
+.adm-loan-avatar {
+    background: linear-gradient(135deg, #f8dce4 0%, #f1c3d0 100%);
+    color: #8c0b32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.adm-loan-user-name {
+    font-weight: 500;
+    color: #1f171b;
+}
+
+.adm-loan-book-cell {
+    font-weight: 500;
+    color: #261d21;
+}
+
+.adm-loan-badge {
+    display: inline-block;
+    padding: 5px 13px;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.adm-loan-badge.prestado {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.adm-loan-badge.devuelto {
+    background: #edeff3;
+    color: #525866;
+}
+
+.adm-loan-badge.alerta {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Badges de Rol en Gestión de Usuarios */
+.adm-role-badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 9999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.adm-role-badge.admin {
+    background: #fce4ec;
+    color: #9e0f3a;
+}
+
+.adm-role-badge.user {
+    background: #e8eeff;
+    color: #3b4f9e;
+}
+
+.adm-loan-btn-primary {
+    min-width: 116px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #9e0f3a 0%, #830a2e 100%);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(140, 11, 50, 0.22);
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.adm-loan-btn-primary:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+}
+
+.adm-loan-btn-outline {
+    min-width: 116px;
+    padding: 8px 14px;
+    border: 1.5px solid #9e0f3a;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #8c0b32;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.adm-loan-btn-outline:hover {
+    background: #fdf2f6;
+    transform: translateY(-1px);
+}
+
+/* Paginación integrada al pie de la tarjeta */
+.adm-pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    background: rgba(250, 240, 244, 0.55);
+    border-top: 1px solid #efe7ea;
+}
+
+.adm-pagination-info {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #5a4b51;
+}
+
+.adm-pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.adm-page-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid #e7dde1;
+    background: rgba(255, 255, 255, 0.95);
+    color: #261d21;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.adm-page-btn:hover:not(:disabled):not(.active) {
+    border-color: #9e0f3a;
+    color: #9e0f3a;
+}
+
+.adm-page-btn.active {
+    border-color: #9e0f3a;
+    background: #9e0f3a;
+    color: #ffffff;
+}
+
+.adm-page-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Modal Ver Detalles */
+.adm-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(34, 8, 18, 0.48);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 50;
+}
+
+.adm-modal-card {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    padding: 22px 24px;
+    box-shadow: 0 24px 60px rgba(48, 8, 22, 0.28);
+    animation: admModalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes admModalPop {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.adm-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #f1e5ea;
+}
+
+.adm-modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.adm-modal-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #fdf0f4;
+    color: #9e0f3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.adm-modal-header h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: #221b1e;
+}
+
+.adm-modal-subtitle {
+    display: block;
+    font-size: 0.8rem;
+    color: #7b6b72;
+    margin-top: 2px;
+}
+
+.adm-modal-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.adm-modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f8eef2;
+    color: #6b5e63;
+    font-size: 1.25rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.adm-modal-close:hover {
+    background: #f1dce4;
+    color: #9e0f3a;
+}
+
+.adm-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.adm-modal-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fdf7f9;
+    border: 1px solid #f2e2e8;
+}
+
+.adm-modal-info-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.adm-modal-book-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #981035 0%, #6d0723 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.adm-modal-label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8a7880;
+    margin-bottom: 2px;
+}
+
+.adm-modal-value {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #221b1e;
+}
+
+.adm-modal-dates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.adm-modal-date-box {
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: #faf5f7;
+    border: 1px solid #efe4e8;
+}
+
+.adm-modal-date-full {
+    grid-column: 1 / -1;
+}
+
+.adm-modal-notes {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fdf6f8;
+    border-left: 3.5px solid #9e0f3a;
+}
+
+.adm-modal-notes-text {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    color: #362c30;
+    line-height: 1.45;
+}
+
+.adm-modal-footer {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.adm-modal-btn-close {
+    width: 100%;
+    height: 42px;
+    border: none;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #a2103b 0%, #8c0b32 100%);
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(140, 11, 50, 0.24);
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.adm-modal-btn-close:hover {
+    transform: translateY(-1px);
+    opacity: 0.96;
+}
+
+@media (max-width: 1120px) {
+    .adm-books-grid {
+        grid-template-columns: 1fr 0.9fr;
+        gap: 28px;
+    }
+
+    .adm-form-row {
+        grid-template-columns: 100px 1fr;
+    }
+}
+
+/* Responsive idéntico al sidebar de Catalogo.css */
+@media (max-width: 900px) {
+    .adm-layout {
+        flex-direction: column;
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .adm-sidebar {
+        position: relative;
+        top: 0;
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        padding: 14px 18px;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .adm-sidebar-top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .adm-logo-wrap {
+        margin-bottom: 0;
+    }
+
+    .adm-logo {
+        width: 48px;
+        height: 48px;
+    }
+
+    .adm-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .adm-nav-link.active::before {
+        display: none;
+    }
+
+    .adm-sidebar-footer {
+        border-top: none;
+        padding-top: 0;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .adm-logout-btn {
+        width: auto;
+    }
+
+    .adm-books-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .adm-loans-toolbar {
+        flex-wrap: wrap;
+    }
+
+    .adm-loans-search-box {
+        min-width: 220px;
+    }
+}

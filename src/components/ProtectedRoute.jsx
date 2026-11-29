@@ -11,7 +11,7 @@ function ProtectedRoute({ children, rol }) {
   }
 
   // Si necesita un rol ADMIN y no lo tiene
-  if (rol && usuario.role !== rol) {
+  if (rol && usuario.rol !== rol) {
     return <Navigate to="/catalogo" />;
   }
 
