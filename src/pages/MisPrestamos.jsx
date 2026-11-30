@@ -99,18 +99,44 @@ function MisPrestamos() {
     navigate("/login");
   };
 
+  const misPrestamos = useMemo(() => {
+    const esAdmin = (usuario?.rol || "").toUpperCase() === "ADMIN";
+    if (!esAdmin) return prestamos;
+
+    return prestamos.filter((p) => {
+      if (p.userId != null && usuario?.id != null) {
+        return String(p.userId) === String(usuario.id);
+      }
+      if (p.usuarioId != null && usuario?.id != null) {
+        return String(p.usuarioId) === String(usuario.id);
+      }
+      if (p.matricula && usuario?.matricula) {
+        return (
+          normalizarTexto(p.matricula) === normalizarTexto(usuario.matricula)
+        );
+      }
+      if (p.email && usuario?.email) {
+        return normalizarTexto(p.email) === normalizarTexto(usuario.email);
+      }
+      if (p.usuario && usuario?.nombre) {
+        return normalizarTexto(p.usuario) === normalizarTexto(usuario.nombre);
+      }
+      return false;
+    });
+  }, [prestamos, usuario]);
+
   const prestamosActivosCount = useMemo(
     () =>
-      prestamos.filter(
+      misPrestamos.filter(
         (p) => (p.estatus || "").toUpperCase() !== "DEVUELTO"
       ).length,
-    [prestamos]
+    [misPrestamos]
   );
 
   const prestamosFiltrados = useMemo(() => {
     const q = normalizarTexto(busqueda);
 
-    return prestamos.filter((p) => {
+    return misPrestamos.filter((p) => {
       const estatus = (p.estatus || "").toUpperCase();
       const esDevuelto = estatus === "DEVUELTO";
 
@@ -125,7 +151,7 @@ function MisPrestamos() {
 
       return coincideTab && coincideBusqueda;
     });
-  }, [prestamos, tabActiva, busqueda]);
+  }, [misPrestamos, tabActiva, busqueda]);
 
   const nombreUsuario = usuario?.nombre || "Estudiante UTR";
   const rolUsuario =
@@ -321,7 +347,7 @@ function MisPrestamos() {
           </div>
         )}
 
-        {!cargando && !error && prestamos.length === 0 && (
+        {!cargando && !error && misPrestamos.length === 0 && (
           <div className="prestamos-state-box">
             <p>No tienes préstamos registrados aún.</p>
             <button
@@ -336,7 +362,7 @@ function MisPrestamos() {
 
         {!cargando &&
           !error &&
-          prestamos.length > 0 &&
+          misPrestamos.length > 0 &&
           prestamosFiltrados.length === 0 && (
             <div key={`empty-${tabActiva}`} className="prestamos-state-box">
               <p>
