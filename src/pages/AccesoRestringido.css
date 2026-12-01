@@ -1,0 +1,79 @@
+.forbidden-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #f9d5df 0%, #fcebf0 55%, #f5c6d4 100%);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.forbidden-card {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 26px;
+  padding: 36px 30px;
+  text-align: center;
+  box-shadow: 0 22px 52px rgba(90, 10, 36, 0.16);
+}
+
+.forbidden-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  margin-bottom: 14px;
+}
+
+.forbidden-code-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background: #fdf0f4;
+  color: #9e0f3a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.forbidden-title {
+  margin: 0 0 10px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #241b20;
+}
+
+.forbidden-message {
+  margin: 0 0 24px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #5f5358;
+}
+
+.forbidden-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.forbidden-btn-primary {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #a4133c 0%, #830b2c 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(137, 11, 47, 0.25);
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.forbidden-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
