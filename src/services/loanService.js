@@ -8,7 +8,7 @@ export function solicitarPrestamo(datosPrestamo) {
   });
 }
 
-// Obtener los préstamos
+// Obtener todos los préstamos
 export function obtenerPrestamos() {
   return apiFetch("/api/loans/books");
 }

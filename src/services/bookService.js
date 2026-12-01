@@ -7,9 +7,12 @@ export function obtenerLibros() {
 
 // Buscar libros
 export function buscarLibros(search, categoria) {
-  return apiFetch(
-    `/api/books?search=${search}&categoria=${categoria}`
-  );
+  const parametros = new URLSearchParams();
+
+  if (search) parametros.append("search", search);
+  if (categoria) parametros.append("categoria", categoria);
+
+  return apiFetch(`/api/books?${parametros.toString()}`);
 }
 
 // Registrar un libro
