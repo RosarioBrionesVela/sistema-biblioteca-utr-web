@@ -12,3 +12,11 @@ export function cambiarRolUsuario(id, rol) {
     body: JSON.stringify({ rol }),
   });
 }
+
+// Activar o desactivar un usuario
+export function cambiarEstadoUsuario(id, activo) {
+  return apiFetch(`/api/users/${id}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ activo }),
+  });
+}

@@ -6,7 +6,11 @@ import {
     registrarLibro,
     editarLibro,
 } from "../services/bookService";
-import { obtenerUsuarios, cambiarRolUsuario } from "../services/userService";
+import {
+    obtenerUsuarios,
+    cambiarRolUsuario,
+    cambiarEstadoUsuario,
+} from "../services/userService";
 import { obtenerPrestamos, registrarDevolucion } from "../services/loanService";
 import utrLogo from "../assets/utr-logo.png";
 // Cambia este import al nombre exacto de tu imagen de fondo en src/assets/
@@ -332,6 +336,40 @@ function Admin() {
         }
     };
 
+    const handleCambiarEstadoUsuario = async (usuarioItem) => {
+        const nuevoEstado = !usuarioItem.activo;
+
+        if (usuario?.id && usuarioItem.id === usuario.id && !nuevoEstado) {
+            alert("No puedes dar de baja tu propia cuenta de administrador.");
+            return;
+        }
+
+        const accionTexto = nuevoEstado ? "activar" : "dar de baja";
+        if (
+            !window.confirm(
+                `¿Seguro que deseas ${accionTexto} a ${usuarioItem.nombre}?`
+            )
+        ) {
+            return;
+        }
+
+        try {
+            const respuesta = await cambiarEstadoUsuario(
+                usuarioItem.id,
+                nuevoEstado
+            );
+            await cargarUsuarios();
+            alert(
+                respuesta?.message ||
+                    (nuevoEstado
+                        ? "Usuario activado correctamente"
+                        : "Usuario desactivado correctamente")
+            );
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+
     const limpiarFormulario = () => {
         setLibroEditandoId(null);
         setIsbn("");
@@ -537,8 +575,9 @@ function Admin() {
         return "alerta";
     };
 
+    const esAdmin = usuario?.rol === "ADMIN";
     const nombreUsuario = usuario?.nombre || "Roberto Gómez";
-    const rolUsuario = usuario?.rol === "ADMIN" ? "Administrador" : "Usuario";
+    const rolUsuario = esAdmin ? "Administrador" : "Usuario";
     const iniciales = obtenerIniciales(nombreUsuario);
 
     return (
@@ -571,20 +610,22 @@ function Admin() {
                             <span>Inicio</span>
                         </NavLink>
 
-                        <NavLink
-                            to="/mis-prestamos"
-                            className={({ isActive }) =>
-                                `adm-nav-link ${isActive ? "active" : ""}`
-                            }
-                        >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                                <rect x="5" y="4" width="14" height="17" rx="2" />
-                                <path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" />
-                                <line x1="9" y1="10" x2="15" y2="10" />
-                                <line x1="9" y1="14" x2="15" y2="14" />
-                            </svg>
-                            <span>Préstamos</span>
-                        </NavLink>
+                        {!esAdmin && (
+                            <NavLink
+                                to="/mis-prestamos"
+                                className={({ isActive }) =>
+                                    `adm-nav-link ${isActive ? "active" : ""}`
+                                }
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+                                    <rect x="5" y="4" width="14" height="17" rx="2" />
+                                    <path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" />
+                                    <line x1="9" y1="10" x2="15" y2="10" />
+                                    <line x1="9" y1="14" x2="15" y2="14" />
+                                </svg>
+                                <span>Préstamos</span>
+                            </NavLink>
+                        )}
 
                         <NavLink
                             to="/admin"
@@ -1462,13 +1503,30 @@ function Admin() {
                                                             </span>
                                                         </td>
                                                         <td className="text-center">
-                                                            <button
-                                                                type="button"
-                                                                className="adm-loan-btn-primary"
-                                                                onClick={() => handleCambiarRol(u)}
-                                                            >
-                                                                Cambiar rol
-                                                            </button>
+                                                            <div className="adm-user-actions">
+                                                                <button
+                                                                    type="button"
+                                                                    className="adm-loan-btn-primary"
+                                                                    onClick={() => handleCambiarRol(u)}
+                                                                >
+                                                                    Cambiar rol
+                                                                </button>
+
+                                                                <button
+                                                                    type="button"
+                                                                    className={
+                                                                        u.activo
+                                                                            ? "adm-loan-btn-danger"
+                                                                            : "adm-loan-btn-outline"
+                                                                    }
+                                                                    disabled={usuario?.id === u.id && u.activo}
+                                                                    onClick={() =>
+                                                                        handleCambiarEstadoUsuario(u)
+                                                                    }
+                                                                >
+                                                                    {u.activo ? "Dar de baja" : "Activar"}
+                                                                </button>
+                                                            </div>
                                                         </td>
                                                     </tr>
                                                 ))}

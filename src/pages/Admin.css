@@ -1013,6 +1013,38 @@
     transform: translateY(-1px);
 }
 
+.adm-user-actions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.adm-loan-btn-danger {
+    min-width: 116px;
+    padding: 8px 14px;
+    border: 1.5px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s, opacity 0.2s;
+}
+
+.adm-loan-btn-danger:hover:not(:disabled) {
+    background: #fee2e2;
+    transform: translateY(-1px);
+}
+
+.adm-loan-btn-danger:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
 /* Paginación integrada al pie de la tarjeta */
 .adm-pagination-bar {
     display: flex;

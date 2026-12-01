@@ -1,4 +1,5 @@
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useContext } from "react";
+import { AuthContext } from "../context/AuthContext";
 
 function getOpenLibraryCover(isbn) {
   const isbnLimpio = (isbn || "").replace(/[^0-9Xx]/g, "");
@@ -6,7 +7,7 @@ function getOpenLibraryCover(isbn) {
   return `https://covers.openlibrary.org/b/isbn/${isbnLimpio}-M.jpg?default=false`;
 }
 
-function BookCard({ libro, onSelect }) {
+function BookCard({ libro, onSelect, mostrarBotonPrestamo = true }) {
   const coverUrl =
     libro.portadaUrl ||
     libro.imagenUrl ||
@@ -81,19 +82,32 @@ function BookCard({ libro, onSelect }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        disabled={!disponible}
-        onClick={() => onSelect(libro)}
-        className="book-request-btn"
-      >
-        {disponible ? "Solicitar préstamo" : "Sin stock"}
-      </button>
+      {mostrarBotonPrestamo && (
+        <button
+          type="button"
+          disabled={!disponible}
+          onClick={() => onSelect?.(libro)}
+          className="book-request-btn"
+        >
+          {disponible ? "Solicitar préstamo" : "Sin stock"}
+        </button>
+      )}
     </article>
   );
 }
 
-function CarruselLibros({ titulo, subtitulo, libros = [], onSelect }) {
+function CarruselLibros({
+  titulo,
+  subtitulo,
+  libros = [],
+  onSelect,
+  puedeSolicitar,
+}) {
+  const auth = useContext(AuthContext) || {};
+  const usuario = auth.usuario || auth.user || null;
+  const esAdmin = usuario?.rol === "ADMIN";
+  const mostrarBotonPrestamo = puedeSolicitar ?? !esAdmin;
+
   const trackRef = useRef(null);
   const [puedeIrIzq, setPuedeIrIzq] = useState(false);
   const [puedeIrDer, setPuedeIrDer] = useState(false);
@@ -171,6 +185,7 @@ function CarruselLibros({ titulo, subtitulo, libros = [], onSelect }) {
               key={libro.id || libro._id || libro.isbn || index}
               libro={libro}
               onSelect={onSelect}
+              mostrarBotonPrestamo={mostrarBotonPrestamo}
             />
           ))}
         </div>

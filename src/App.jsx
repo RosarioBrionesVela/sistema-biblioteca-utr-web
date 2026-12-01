@@ -1,11 +1,12 @@
+import { useContext } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
-  Navigate
+  Navigate,
 } from "react-router-dom";
 
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, AuthContext } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import Login from "./pages/Login";
@@ -14,17 +15,31 @@ import Catalogo from "./pages/Catalogo";
 import SolicitudPrestamo from "./pages/SolicitudPrestamo";
 import MisPrestamos from "./pages/MisPrestamos";
 import Admin from "./pages/Admin";
+import AccesoRestringido from "./pages/AccesoRestringido";
+
+// Evita que un usuario ADMIN acceda por URL a solicitar préstamos o a Mis Préstamos
+function SoloUsuarioRoute({ children }) {
+  const auth = useContext(AuthContext) || {};
+  const usuario = auth.usuario || auth.user || null;
+
+  if (usuario?.rol === "ADMIN") {
+    return <Navigate to="/catalogo" replace />;
+  }
+
+  return children;
+}
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Navigate to="/login" />} />
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
           {/* Pantallas públicas */}
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
+          <Route path="/acceso-restringido" element={<AccesoRestringido />} />
 
           {/* Pantallas para usuarios con sesión */}
           <Route
@@ -40,7 +55,9 @@ function App() {
             path="/solicitar/:id"
             element={
               <ProtectedRoute>
-                <SolicitudPrestamo />
+                <SoloUsuarioRoute>
+                  <SolicitudPrestamo />
+                </SoloUsuarioRoute>
               </ProtectedRoute>
             }
           />
@@ -49,7 +66,9 @@ function App() {
             path="/mis-prestamos"
             element={
               <ProtectedRoute>
-                <MisPrestamos />
+                <SoloUsuarioRoute>
+                  <MisPrestamos />
+                </SoloUsuarioRoute>
               </ProtectedRoute>
             }
           />
@@ -63,6 +82,9 @@ function App() {
               </ProtectedRoute>
             }
           />
+
+          {/* Cualquier ruta inexistente */}
+          <Route path="*" element={<Navigate to="/catalogo" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

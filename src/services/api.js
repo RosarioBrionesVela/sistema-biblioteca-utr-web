@@ -2,11 +2,13 @@ const API_URL = import.meta.env.VITE_API_URL;
 const APP_TOKEN = import.meta.env.VITE_API_APP_TOKEN;
 
 export async function apiFetch(endpoint, options = {}) {
-  const usuarioGuardado = localStorage.getItem("usuario");
-
-  const usuario = usuarioGuardado
-    ? JSON.parse(usuarioGuardado)
-    : null;
+  let usuario = null;
+  try {
+    const usuarioGuardado = localStorage.getItem("usuario");
+    usuario = usuarioGuardado ? JSON.parse(usuarioGuardado) : null;
+  } catch {
+    localStorage.removeItem("usuario");
+  }
 
   const headers = {
     "Content-Type": "application/json",
@@ -24,14 +26,6 @@ export async function apiFetch(endpoint, options = {}) {
       headers,
     });
 
-    // Error 401: sesión no válida
-    if (respuesta.status === 401) {
-      localStorage.removeItem("usuario");
-      window.location.href = "/login";
-      return null;
-    }
-
-    // Respuesta sin contenido
     if (respuesta.status === 204) {
       return null;
     }
@@ -44,37 +38,90 @@ export async function apiFetch(endpoint, options = {}) {
       data = texto;
     }
 
-    const mensajeBackend =
+    const detallesCampos =
+      Array.isArray(data?.errors) && data.errors.length > 0
+        ? data.errors
+            .map((e) => (e.campo ? `${e.campo}: ${e.mensaje}` : e.mensaje))
+            .filter(Boolean)
+            .join(" · ")
+        : "";
+
+    const mensajeBase =
       (typeof data === "object" && (data?.message || data?.error)) ||
       (typeof data === "string" && data) ||
       "";
 
-    // Error 403: acceso denegado
+    const mensajeCompleto = detallesCampos
+      ? `${mensajeBase ? `${mensajeBase}: ` : ""}${detallesCampos}`
+      : mensajeBase;
+
+    const crearError = (fallback) => {
+      const err = new Error(mensajeCompleto || fallback);
+      err.status = respuesta.status;
+      err.code = data?.code || null;
+      err.errors = data?.errors || null;
+      return err;
+    };
+
+    // 401: x-api-token inválido, JWT faltante/expirado/inválido o usuario inactivo
+    if (respuesta.status === 401) {
+      const esLogin = endpoint.startsWith("/api/auth/login");
+
+      if (!esLogin) {
+        localStorage.removeItem("usuario");
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        window.dispatchEvent(new Event("auth:unauthorized"));
+
+        if (window.location.pathname !== "/login") {
+          window.location.href = "/login";
+        }
+      }
+
+      throw crearError("Sesión no válida o expirada. Inicia sesión de nuevo.");
+    }
+
+    // 403: FORBIDDEN o PROJECT_NOT_ALLOWED -> pantalla de acceso restringido
     if (respuesta.status === 403) {
-      throw new Error(
-        mensajeBackend || "No tienes permiso para realizar esta acción."
+      const err = crearError("No tienes permiso para acceder a este recurso.");
+      sessionStorage.setItem(
+        "utr_403_info",
+        JSON.stringify({
+          message: err.message,
+          code: err.code || "FORBIDDEN",
+        })
       );
+
+      if (window.location.pathname !== "/acceso-restringido") {
+        window.location.href = "/acceso-restringido";
+      }
+
+      throw err;
     }
 
-    // Error 404: recurso no encontrado
+    // 404: recurso o ruta no encontrada
     if (respuesta.status === 404) {
-      throw new Error(
-        mensajeBackend || "No se encontró la información solicitada."
-      );
+      throw crearError("No se encontró la información solicitada.");
     }
 
-    // Error 500: error interno del servidor
+    // 409: conflicto (duplicado, sin stock, ya devuelto, stock menor al prestado)
+    if (respuesta.status === 409) {
+      throw crearError("No se pudo completar por un conflicto con el estado actual.");
+    }
+
+    // 429: demasiadas peticiones
+    if (respuesta.status === 429) {
+      throw crearError("Demasiadas peticiones. Espera un momento e intenta de nuevo.");
+    }
+
+    // 500+
     if (respuesta.status >= 500) {
-      throw new Error(
-        mensajeBackend || "Error interno del servidor. Intenta más tarde."
-      );
+      throw crearError("Error interno del servidor. Intenta más tarde.");
     }
 
-    // Otros errores HTTP
+    // 400 y otros errores HTTP
     if (!respuesta.ok) {
-      throw new Error(
-        mensajeBackend || "Ocurrió un error al comunicarse con el servidor."
-      );
+      throw crearError("Ocurrió un error al comunicarse con el servidor.");
     }
 
     return data;

@@ -68,6 +68,7 @@ function Catalogo() {
 
   const auth = useContext(AuthContext) || {};
   const usuario = auth.usuario || auth.user || null;
+  const esAdmin = usuario?.rol === "ADMIN";
   const navigate = useNavigate();
   const [libroSeleccionado, setLibroSeleccionado] = useState(null);
   const filtrosRef = useRef(null);
@@ -112,6 +113,7 @@ function Catalogo() {
   };
 
   const handleSelect = (libro) => {
+    if (esAdmin) return;
     if (Number(libro.stockDisponible) <= 0) return;
     setLibroSeleccionado(libro);
   };
@@ -220,7 +222,7 @@ function Catalogo() {
     orden !== "relevancia";
 
   const nombreUsuario = usuario?.nombre || "Estudiante UTR";
-  const rolUsuario = usuario?.rol === "ADMIN" ? "Administrador" : "Usuario";
+  const rolUsuario = esAdmin ? "Administrador" : "Usuario";
   const iniciales = nombreUsuario
     .split(" ")
     .slice(0, 2)
@@ -259,22 +261,24 @@ function Catalogo() {
               <span>Inicio</span>
             </NavLink>
 
-            <NavLink
-              to="/mis-prestamos"
-              className={({ isActive }) =>
-                `sidebar-link ${isActive ? "sidebar-link-active" : ""}`
-              }
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <rect x="5" y="4" width="14" height="17" rx="2" />
-                <path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" />
-                <line x1="9" y1="10" x2="15" y2="10" />
-                <line x1="9" y1="14" x2="15" y2="14" />
-              </svg>
-              <span>Préstamos</span>
-            </NavLink>
+            {!esAdmin && (
+              <NavLink
+                to="/mis-prestamos"
+                className={({ isActive }) =>
+                  `sidebar-link ${isActive ? "sidebar-link-active" : ""}`
+                }
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
+                  <rect x="5" y="4" width="14" height="17" rx="2" />
+                  <path d="M9 4V2.8A.8.8 0 0 1 9.8 2h4.4a.8.8 0 0 1 .8.8V4" />
+                  <line x1="9" y1="10" x2="15" y2="10" />
+                  <line x1="9" y1="14" x2="15" y2="14" />
+                </svg>
+                <span>Préstamos</span>
+              </NavLink>
+            )}
 
-            {usuario?.rol === "ADMIN" && (
+            {esAdmin && (
               <NavLink
                 to="/admin"
                 className={({ isActive }) =>
@@ -496,7 +500,7 @@ function Catalogo() {
         )}
       </main>
 
-      {libroSeleccionado && (
+      {!esAdmin && libroSeleccionado && (
         <ModalSolicitudPrestamo
           libro={libroSeleccionado}
           onClose={() => setLibroSeleccionado(null)}

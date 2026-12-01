@@ -76,8 +76,8 @@ function Login() {
       } else {
         setError(
           respuesta?.message ||
-          respuesta?.error ||
-          "El usuario no existe o la contraseña es incorrecta."
+            respuesta?.error ||
+            "El usuario no existe o la contraseña es incorrecta."
         );
       }
     } catch (err) {
@@ -86,28 +86,19 @@ function Login() {
       if (msg.includes("failed to fetch") || msg.includes("network")) {
         setError("No se pudo conectar con el servidor. Intenta de nuevo.");
       } else if (
-        err?.status === 404 ||
-        msg.includes("no existe") ||
-        msg.includes("not found") ||
-        msg.includes("no encontrado")
+        err?.code === "USER_INACTIVE" ||
+        err?.code?.startsWith("APP_TOKEN") ||
+        (err?.status === 400 && err?.errors?.length > 0)
       ) {
-        setError("El usuario no existe.");
-      } else if (
-        msg.includes("contraseña") ||
-        msg.includes("password")
-      ) {
-        setError("Contraseña incorrecta.");
-      } else if (
-        err?.status === 401 ||
-        err?.status === 400 ||
-        msg.includes("unauthorized") ||
-        msg.includes("credenciales") ||
-        msg.includes("invalid") ||
-        !err?.message
-      ) {
-        setError("El usuario no existe o la contraseña es incorrecta.");
-      } else {
         setError(err.message);
+      } else if (err?.status === 404) {
+        setError(err.message || "El usuario no existe.");
+      } else if (err?.status === 401 || err?.status === 400) {
+        setError(
+          err.message || "El usuario no existe o la contraseña es incorrecta."
+        );
+      } else {
+        setError(err.message || "Error al iniciar sesión.");
       }
     } finally {
       setLoading(false);
